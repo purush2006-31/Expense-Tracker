@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Expense Tracker</title>
+  <meta name="description" content="Take control of your personal finances with ExpenseTracker. Set budgets, log daily expenses, and analyze cash flows.">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dynamic Navbar Injection -->
+  <div id="navbar-container"></div>
+
+  <main class="container">
+    <!-- Alert Container -->
+    <div id="alert-container"></div>
+
+    <!-- Hero / Welcome Section -->
+    <section class="hero" id="welcome-section">
+      <!-- Injected dynamically by script.js based on auth state -->
+      <h1>Manage Your Money, <span>Effortlessly</span></h1>
+      <p>Take control of your spending. Set budgets, track income and expenses, and visualize your financial health with interactive dashboard analytics.</p>
+      <div class="hero-buttons">
+        <a href="login.html" class="btn btn-primary">Get Started</a>
+        <a href="register.html" class="btn btn-secondary">Create Account</a>
+      </div>
+    </section>
+
+    <!-- Financial Summary (Visible when logged in, loaded dynamically) -->
+    <section class="grid-3" id="summary-cards" style="margin-top: 2rem;">
+      <!-- Stat cards injected here -->
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-grid">
+      <div class="feature-card">
+        <i class="fas fa-plus-circle"></i>
+        <h3>Track Transactions</h3>
+        <p>Easily log your monthly incomes and daily expenditures in just a few clicks.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-chart-pie"></i>
+        <h3>Visual Analytics</h3>
+        <p>Monitor where your money goes using detailed categorizations and limit indicator bars.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-bullseye"></i>
+        <h3>Budget Goals</h3>
+        <p>Set targets for specific months, estimate savings, and avoid getting over-budget.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ExpenseTracker. All rights reserved. Designed for premium financial management.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

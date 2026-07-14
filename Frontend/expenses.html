@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Management - Expense Tracker</title>
+  <meta name="description" content="Record and track all your daily expenses. Filter history by categories.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="navbar-container"></div>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Expense Management</h1>
+      <p>Log your daily purchases and filter your ledger by category.</p>
+    </div>
+
+    <div id="alert-container"></div>
+
+    <div class="grid-2">
+      <!-- Add Expense Form Card -->
+      <div class="card">
+        <h2 style="font-size:1.25rem; font-weight:700; margin-bottom:1.25rem;">Record New Expense</h2>
+        <form id="add-expense-form">
+          <div class="form-group">
+            <label for="expense_date">Date of Purchase</label>
+            <input type="date" id="expense_date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" class="form-control" required>
+              <option value="" disabled selected>Select Category</option>
+              <!-- Populated dynamically by script.js -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="payment_method">Payment Method</label>
+            <select id="payment_method" class="form-control" required>
+              <option value="" disabled selected>Select Payment Method</option>
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Net Banking">Net Banking</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="amount">Amount (INR)</label>
+            <input type="number" id="amount" class="form-control" placeholder="e.g. 450" min="1" step="any" required>
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" class="form-control" placeholder="e.g. Lunch with friends" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:1rem;">
+            Save Expense <i class="fas fa-plus"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Expense History Grid with Category Filter -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.5rem;">
+          <h2 style="font-size:1.25rem; font-weight:700;">Expense History</h2>
+          
+          <!-- Filter by Category Control -->
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <label for="filter-category" style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Filter:</label>
+            <select id="filter-category" class="form-control" style="width:150px; padding:0.4rem 0.8rem; font-size:0.85rem; height:32px;">
+              <option value="">All Categories</option>
+              <!-- Populated dynamically by script.js -->
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="custom-table" id="expenses-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Payment</th>
+                <th>Amount</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="expenses-tbody">
+              <!-- Loaded dynamically by script.js -->
+              <tr>
+                <td colspan="6" style="text-align:center; color:var(--text-muted);">Loading expenses...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ExpenseTracker. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
